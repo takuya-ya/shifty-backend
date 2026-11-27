@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
             $table->string('name')->comment('表示名 (レジ、キッチンなど)');
+            $table->string('color')->nullable()->comment('色キー (blue, red等)');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
