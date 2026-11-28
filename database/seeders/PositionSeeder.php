@@ -11,10 +11,13 @@ class PositionSeeder extends Seeder
 {
     public function run(): void
     {
-        $positions = ['ホール', 'キッチン'];
+        $positions = [
+            'ホール' => 'blue',
+            'キッチン' => 'green',
+        ];
 
-        foreach ($positions as $name) {
-            Position::firstOrCreate(['name' => $name]);
+        foreach ($positions as $name => $color) {
+            Position::firstOrCreate(['name' => $name], ['color' => $color]);
         }
     }
 }

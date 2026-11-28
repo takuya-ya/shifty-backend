@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             PositionSeeder::class,
+            SettingSeeder::class,
         ]);
 
         // PositionSeeder 実行後のIDを名前から解決する（IDの採番順に依存しないため）
