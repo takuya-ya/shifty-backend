@@ -23,7 +23,7 @@ class SettingSeeder extends Seeder
     public function run(): void
     {
         Setting::firstOrCreate(
-            ['id' => 1],
+            [],
             [
                 'day_start_time' => '09:00',
                 'day_end_time' => '23:00',
