@@ -1,3 +1,16 @@
+## 本番環境の初期化手順
+
+テーブルを作成してから、本番で必要な初期データ（ロール・店舗設定）を登録します。
+
+```bash
+php artisan migrate
+php artisan db:seed --class=InitialDataSeeder
+```
+
+- `--class=InitialDataSeeder` は省略しないでください。省略すると、開発用サンプルを含む `DatabaseSeeder` が実行されます。
+- `APP_ENV=production` では実行前に確認が表示されます。自動実行する場合は、各コマンドに `--force` を付けてください。
+- `InitialDataSeeder` は再実行しても、変更済みの店舗設定を上書きしません。
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

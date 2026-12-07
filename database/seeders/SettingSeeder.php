@@ -12,8 +12,6 @@ use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder
 {
-    private const MONDAY = 1;
-
     private const DEFAULT_BUSINESS_START_TIME = '09:00';
 
     private const DEFAULT_BUSINESS_END_TIME = '18:00';
@@ -28,36 +26,28 @@ class SettingSeeder extends Seeder
                 'day_start_time' => '09:00',
                 'day_end_time' => '23:00',
                 'initial_view_days' => 14,
-                'store_name' => 'My Store',
+                'store_name' => null,
             ],
         );
 
-        $weekdayClosures = [];
         foreach (range(0, 6) as $dayOfWeek) {
-            $weekdayClosures[] = [
-                'day_of_week' => $dayOfWeek,
-                'is_closed' => $dayOfWeek === self::MONDAY,
-            ];
-        }
-        WeekdayClosure::upsert($weekdayClosures, ['day_of_week']);
+            WeekdayClosure::firstOrCreate(
+                ['day_of_week' => $dayOfWeek],
+                ['is_closed' => false],
+            );
 
-        $businessHours = [];
-        foreach (range(0, 6) as $dayOfWeek) {
-            $businessHours[] = [
-                'day_of_week' => $dayOfWeek,
-                'start_time' => self::DEFAULT_BUSINESS_START_TIME,
-                'end_time' => self::DEFAULT_BUSINESS_END_TIME,
-            ];
-        }
-        BusinessHour::upsert($businessHours, ['day_of_week']);
+            BusinessHour::firstOrCreate(
+                ['day_of_week' => $dayOfWeek],
+                [
+                    'start_time' => self::DEFAULT_BUSINESS_START_TIME,
+                    'end_time' => self::DEFAULT_BUSINESS_END_TIME,
+                ],
+            );
 
-        $requiredHeadcounts = [];
-        foreach (range(0, 6) as $dayOfWeek) {
-            $requiredHeadcounts[] = [
-                'day_of_week' => $dayOfWeek,
-                'required_count' => self::DEFAULT_REQUIRED_COUNT,
-            ];
+            RequiredHeadcount::firstOrCreate(
+                ['day_of_week' => $dayOfWeek],
+                ['required_count' => self::DEFAULT_REQUIRED_COUNT],
+            );
         }
-        RequiredHeadcount::upsert($requiredHeadcounts, ['day_of_week']);
     }
 }
