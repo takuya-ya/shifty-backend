@@ -37,7 +37,7 @@ class InitialDataSeederTest extends TestCase
     {
         $this->seed(InitialDataSeeder::class);
 
-        Setting::firstOrFail()->update(['store_name' => '変更後の店舗名', 'initial_view_days' => 7]);
+        Setting::firstOrFail()->update(['store_name' => '変更後の店舗名']);
         WeekdayClosure::where('day_of_week', self::CHANGED_DAY_OF_WEEK)->update(['is_closed' => true]);
         BusinessHour::where('day_of_week', self::CHANGED_DAY_OF_WEEK)
             ->update(['start_time' => '10:00:00', 'end_time' => '20:00:00']);
@@ -45,7 +45,7 @@ class InitialDataSeederTest extends TestCase
 
         $this->seed(InitialDataSeeder::class);
 
-        $this->assertDatabaseHas('settings', ['store_name' => '変更後の店舗名', 'initial_view_days' => 7]);
+        $this->assertDatabaseHas('settings', ['store_name' => '変更後の店舗名']);
         $this->assertDatabaseHas('weekday_closures', [
             'day_of_week' => self::CHANGED_DAY_OF_WEEK,
             'is_closed' => true,

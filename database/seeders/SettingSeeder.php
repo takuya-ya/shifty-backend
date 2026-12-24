@@ -23,9 +23,6 @@ class SettingSeeder extends Seeder
         Setting::firstOrCreate(
             [],
             [
-                'day_start_time' => '09:00',
-                'day_end_time' => '23:00',
-                'initial_view_days' => 14,
                 'store_name' => null,
             ],
         );

@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\EmailVerificationResendController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\StaffProfileController;
 use App\Http\Controllers\Test\ApiResponseSandboxController;
@@ -79,6 +80,12 @@ Route::prefix('v1')->group(function () {
 
             Route::delete('/staffs/{staff}', [StaffProfileController::class, 'destroy'])
                 ->name('api.v1.staffs.destroy');
+
+            Route::get('/settings', [SettingController::class, 'show'])
+                ->name('api.v1.settings.show');
+
+            Route::put('/settings', [SettingController::class, 'update'])
+                ->name('api.v1.settings.update');
         });
     });
 });
